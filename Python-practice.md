@@ -62,20 +62,20 @@ Let's assume the current_day is 2024-01-31.
 
 <img width="602" alt="image" src="https://github.com/user-attachments/assets/6f354e8d-e81f-4786-a01e-74d165078d84">
 
-`import pandas as pd`
-`from datetime import datetime, timedelta`
+import pandas as pd
+from datetime import datetime, timedelta
 
-`current_day = datetime(2024,1,31)`
+current_day = datetime(2024,1,31)
 
-`penetration_analysis['is_active_user'] = (penetration_analysis['last_active_date']> current_day - timedelta(days=30)) & (penetration_analysis['sessions']>=5) & (penetration_analysis['listening_hours']>=10)`
+penetration_analysis['is_active_user'] = (penetration_analysis['last_active_date']> current_day - timedelta(days=30)) & (penetration_analysis['sessions']>=5) & (penetration_analysis['listening_hours']>=10)
 
-`penetration_analysis['is_active_user_flag'] = penetration_analysis['is_active_user'].astype(int)`
+penetration_analysis['is_active_user_flag'] = penetration_analysis['is_active_user'].astype(int)
 
-`result = penetration_analysis.groupby('country').agg(`
-`active_user=('is_active_user','sum'),`
-`total_user=('user_id','nunique')`
-`).reset_index()`
+result = penetration_analysis.groupby('country').agg(
+active_user=('is_active_user','sum'),
+total_user=('user_id','nunique')
+).reset_index()
 
-`result['Active User Penetration Rate'] = result['active_user']/result['total_user']*100`
+result['Active User Penetration Rate'] = result['active_user']/result['total_user']*100
 
-`result['Active User Penetration Rate'] = result['Active User Penetration Rate'].round(2)`
+result['Active User Penetration Rate'] = result['Active User Penetration Rate'].round(2)
